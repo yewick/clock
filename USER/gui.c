@@ -1,5 +1,5 @@
 #include "gui.h"
-u16 bk_color = WHITE;
+u16 bk_color = LIGHTBLUE;
 const float PI=3.1415926;
 int now;
 int confirm=1;
@@ -50,6 +50,12 @@ struct button alarm_clock_list[6];
 struct button continue_button;
 struct button stop_button;
 struct button restart_button;
+
+const char* week_name(int week){
+	static const char* names[8]={"All","Mon","Tue","Wed","Thu","Fri","Sat","Sun"};
+	if(week<0||week>7)return "Err";
+	return names[week];
+}
 
 void draw_point(int x1,int y1,u16 color){
 	POINT_COLOR=color;
@@ -125,7 +131,7 @@ void show_date(void){
 	  RTC_GetDate(RTC_Format_BIN, &RTC_DateStruct);
 	  sprintf((char*)tbuf,"Date:20%02d-%02d-%02d",RTC_DateStruct.RTC_Year,RTC_DateStruct.RTC_Month,RTC_DateStruct.RTC_Date); 
 		LCD_ShowString(160,500,210,24,24,tbuf);
-	  sprintf((char*)tbuf,"week:%d",RTC_DateStruct.RTC_WeekDay); 
+	  sprintf((char*)tbuf,"week:%s",week_name(RTC_DateStruct.RTC_WeekDay));
 		LCD_ShowString(200,540,210,24,24,tbuf);
 	//LCD_ShowString(u16 x,u16 y,u16 width,u16 height,u8 size,u8 *p)
 }
@@ -234,7 +240,7 @@ void set_time_click_buttons(void){
    add_button1.y=beginy;
    add_button1.x1=beginx+width;
    add_button1.y1=beginy+height;
-   add_button1.color=RED;
+   add_button1.color=bk_color;
 	 strcpy(add_button1.str,"+");
 	 draw_button(add_button1);
 	
@@ -242,7 +248,7 @@ void set_time_click_buttons(void){
    sub_button1.y= add_button1.y;
    sub_button1.x1=sub_button1.x+width;
    sub_button1.y1=sub_button1.y+height;
-   sub_button1.color=RED;
+   sub_button1.color=bk_color;
 	 strcpy(sub_button1.str,"-");
 	 draw_button(sub_button1);
 	
@@ -250,7 +256,7 @@ void set_time_click_buttons(void){
    add_button2.y=add_button1.y1+betweeny;
    add_button2.x1=add_button2.x+width;
    add_button2.y1=add_button2.y+height;
-   add_button2.color=RED;
+   add_button2.color=bk_color;
 	 strcpy(add_button2.str,"+");
 	 draw_button(add_button2);
 	 
@@ -258,7 +264,7 @@ void set_time_click_buttons(void){
    sub_button2.y= add_button2.y;
    sub_button2.x1=sub_button2.x+width;
    sub_button2.y1=sub_button2.y+height;
-   sub_button2.color=RED;
+   sub_button2.color=bk_color;
 	 strcpy(sub_button2.str,"-");
 	 draw_button(sub_button2);
 	
@@ -266,7 +272,7 @@ void set_time_click_buttons(void){
    add_button3.y=add_button2.y1+betweeny;
    add_button3.x1=add_button3.x+width;
    add_button3.y1=add_button3.y+height;
-   add_button3.color=RED;
+   add_button3.color=bk_color;
 	 strcpy(add_button3.str,"+");
 	 draw_button(add_button3);
 	 
@@ -274,7 +280,7 @@ void set_time_click_buttons(void){
    sub_button3.y= add_button3.y;
    sub_button3.x1=sub_button3.x+width;
    sub_button3.y1=sub_button3.y+height;
-   sub_button3.color=RED;
+   sub_button3.color=bk_color;
 	 strcpy(sub_button3.str,"-");
 	 draw_button(sub_button3);
 	
@@ -282,7 +288,7 @@ void set_time_click_buttons(void){
    add_button4.y=add_button3.y1+betweeny;
    add_button4.x1=add_button4.x+width;
    add_button4.y1=add_button4.y+height;
-   add_button4.color=RED;
+   add_button4.color=bk_color;
 	 strcpy(add_button4.str,"+");
 	 draw_button(add_button4);
 	 
@@ -290,7 +296,7 @@ void set_time_click_buttons(void){
    sub_button4.y= add_button4.y;
    sub_button4.x1=sub_button4.x+width;
    sub_button4.y1=sub_button4.y+height;
-   sub_button4.color=RED;
+   sub_button4.color=bk_color;
 	 strcpy(sub_button4.str,"-");
 	 draw_button(sub_button4);
 	 
@@ -298,7 +304,7 @@ void set_time_click_buttons(void){
    add_button5.y=add_button4.y1+betweeny;
    add_button5.x1=add_button5.x+width;
    add_button5.y1=add_button5.y+height;
-   add_button5.color=RED;
+   add_button5.color=bk_color;
 	 strcpy(add_button5.str,"+");
 	 draw_button(add_button5);
 	 
@@ -306,7 +312,7 @@ void set_time_click_buttons(void){
    sub_button5.y= add_button5.y;
    sub_button5.x1=sub_button5.x+width;
    sub_button5.y1=sub_button5.y+height;
-   sub_button5.color=RED;
+   sub_button5.color=bk_color;
 	 strcpy(sub_button5.str,"-");
 	 draw_button(sub_button5);
 	 
@@ -316,7 +322,7 @@ void set_time_click_buttons(void){
    confirm_button.y=add_button5.y1+betweeny*2;
    confirm_button.x1=confirm_button.x+width;
    confirm_button.y1=confirm_button.y+height;
-   confirm_button.color=RED;
+   confirm_button.color=bk_color;
 	 strcpy(confirm_button.str,"confirm");
 	 draw_button(confirm_button);
 	
@@ -325,7 +331,7 @@ void set_time_click_buttons(void){
    cancel_button.y= confirm_button.y;
    cancel_button.x1=cancel_button.x+width;
    cancel_button.y1=cancel_button.y+height;
-   cancel_button.color=RED;
+   cancel_button.color=bk_color;
 	 strcpy(cancel_button.str,"cancel");
 	 draw_button(cancel_button);
 }
@@ -481,7 +487,7 @@ void set_time_click(void){
 	
 	    LCD_Clear(bk_color);
 	    BACK_COLOR=LIGHTBLUE;
-	    POINT_COLOR=LIGHTGREEN;
+	    POINT_COLOR=BLUE;
       RTC_GetTime(RTC_Format_BIN,&RTC_TimeStruct);
 	    hour=RTC_TimeStruct.RTC_Hours;
 	    minute=RTC_TimeStruct.RTC_Minutes;
@@ -566,7 +572,7 @@ void set_time_usart_buttons(void){
    confirm_button.y=beginy+betweeny*6;
    confirm_button.x1=confirm_button.x+width;
    confirm_button.y1=confirm_button.y+height;
-   confirm_button.color=RED;
+   confirm_button.color=bk_color;
 	 strcpy(confirm_button.str,"confirm");
 	 draw_button(confirm_button);
 	
@@ -575,7 +581,7 @@ void set_time_usart_buttons(void){
    cancel_button.y= confirm_button.y;
    cancel_button.x1=cancel_button.x+width;
    cancel_button.y1=cancel_button.y+height;
-   cancel_button.color=RED;
+   cancel_button.color=bk_color;
 	 strcpy(cancel_button.str,"cancel");
 	 draw_button(cancel_button);
 }
@@ -623,7 +629,7 @@ void set_time_usart(void){
 }
 void draw_button(struct button b){
       LCD_Fill(b.x,b.y,b.x1,b.y1,b.color);
-	    POINT_COLOR=LIGHTGREEN;
+	    POINT_COLOR=BLUE;
 	
 	    LCD_DrawLine(b.x,b.y,b.x,b.y1);
 	    LCD_DrawLine(b.x1,b.y,b.x1,b.y1);
@@ -641,7 +647,7 @@ void draw_button(struct button b){
 }
 void draw_between(struct button left,struct button right,int color){
       LCD_Fill(left.x1,left.y,right.x,right.y1,color);
-	    POINT_COLOR=LIGHTGREEN;
+	    POINT_COLOR=BLUE;
 	
 	    LCD_DrawLine(left.x1,left.y,right.x,right.y);
 	    LCD_DrawLine(left.x1,left.y,left.x1,left.y1);
@@ -674,7 +680,7 @@ void clock_buttons(void){
 	 set_time_button.y=beginy;
    set_time_button.x1=beginx+width;
    set_time_button.y1=beginy+height;
-   set_time_button.color=RED;
+   set_time_button.color=bk_color;
 	 strcpy(set_time_button.str,"set-time");
 	 draw_button(set_time_button);
 	
@@ -682,7 +688,7 @@ void clock_buttons(void){
 	 set_clock_button.y=beginy;
    set_clock_button.x1=set_clock_button.x+width;
    set_clock_button.y1=set_clock_button.y+height;
-   set_clock_button.color=RED;
+   set_clock_button.color=bk_color;
 	 strcpy(set_clock_button.str,"alarm");
 	 draw_button(set_clock_button);
 	
@@ -691,7 +697,7 @@ void clock_buttons(void){
 	 count_button.y=beginy;
    count_button.x1= count_button.x+width;
    count_button.y1= count_button.y+height;
-   count_button.color=RED;
+   count_button.color=bk_color;
 	 strcpy(count_button.str,"count");
 	 draw_button(count_button);
 }
@@ -720,7 +726,7 @@ void set_alarm_clock_menu_buttons(void){
 	 add_button.y=beginy;
    add_button.x1=beginx+width;
    add_button.y1=beginy+height;
-   add_button.color=RED;
+   add_button.color=bk_color;
 	 strcpy(add_button.str,"add alarm clock");
 	 draw_button(add_button);
 	
@@ -728,7 +734,7 @@ void set_alarm_clock_menu_buttons(void){
 	 drop_button.y=beginy+height*2;
    drop_button.x1=drop_button.x+width;
    drop_button.y1=drop_button.y+height;
-   drop_button.color=RED;
+   drop_button.color=bk_color;
 	 strcpy(drop_button.str,"drop alarm clock");
 	 draw_button(drop_button);
 	
@@ -736,7 +742,7 @@ void set_alarm_clock_menu_buttons(void){
    cancel_button.y= beginy+height*4;
    cancel_button.x1=cancel_button.x+width;
    cancel_button.y1=cancel_button.y+height;
-   cancel_button.color=RED;
+   cancel_button.color=bk_color;
 	 strcpy(cancel_button.str,"cancel");
 	 draw_button(cancel_button);
 }
@@ -775,7 +781,7 @@ void add_alarm_clock_buttons(void){
    add_button1.y=beginy;
    add_button1.x1=beginx+width;
    add_button1.y1=beginy+height;
-   add_button1.color=RED;
+   add_button1.color=bk_color;
 	 strcpy(add_button1.str,"+");
 	 draw_button(add_button1);
 	
@@ -783,7 +789,7 @@ void add_alarm_clock_buttons(void){
    sub_button1.y= add_button1.y;
    sub_button1.x1=sub_button1.x+width;
    sub_button1.y1=sub_button1.y+height;
-   sub_button1.color=RED;
+   sub_button1.color=bk_color;
 	 strcpy(sub_button1.str,"-");
 	 draw_button(sub_button1);
 	
@@ -791,7 +797,7 @@ void add_alarm_clock_buttons(void){
    add_button2.y=add_button1.y1+betweeny;
    add_button2.x1=add_button2.x+width;
    add_button2.y1=add_button2.y+height;
-   add_button2.color=RED;
+   add_button2.color=bk_color;
 	 strcpy(add_button2.str,"+");
 	 draw_button(add_button2);
 	 
@@ -799,7 +805,7 @@ void add_alarm_clock_buttons(void){
    sub_button2.y= add_button2.y;
    sub_button2.x1=sub_button2.x+width;
    sub_button2.y1=sub_button2.y+height;
-   sub_button2.color=RED;
+   sub_button2.color=bk_color;
 	 strcpy(sub_button2.str,"-");
 	 draw_button(sub_button2);
 	
@@ -807,7 +813,7 @@ void add_alarm_clock_buttons(void){
    add_button3.y=add_button2.y1+betweeny;
    add_button3.x1=add_button3.x+width;
    add_button3.y1=add_button3.y+height;
-   add_button3.color=RED;
+   add_button3.color=bk_color;
 	 strcpy(add_button3.str,"+");
 	 draw_button(add_button3);
 	 
@@ -815,7 +821,7 @@ void add_alarm_clock_buttons(void){
    sub_button3.y= add_button3.y;
    sub_button3.x1=sub_button3.x+width;
    sub_button3.y1=sub_button3.y+height;
-   sub_button3.color=RED;
+   sub_button3.color=bk_color;
 	 strcpy(sub_button3.str,"-");
 	 draw_button(sub_button3);
 	 
@@ -823,7 +829,7 @@ void add_alarm_clock_buttons(void){
    confirm_button.y=beginy+betweeny*6;
    confirm_button.x1=confirm_button.x+width;
    confirm_button.y1=confirm_button.y+height;
-   confirm_button.color=RED;
+   confirm_button.color=bk_color;
 	 strcpy(confirm_button.str,"confirm");
 	 draw_button(confirm_button);
 	
@@ -831,7 +837,7 @@ void add_alarm_clock_buttons(void){
    sub_button4.y= confirm_button.y;
    sub_button4.x1=sub_button4.x+width;
    sub_button4.y1=sub_button4.y+height;
-   sub_button4.color=RED;
+   sub_button4.color=bk_color;
 	 strcpy(sub_button4.str,"Delete");
 	 draw_button(sub_button4);
 	 
@@ -840,7 +846,7 @@ void add_alarm_clock_buttons(void){
    cancel_button.y= confirm_button.y;
    cancel_button.x1=cancel_button.x+width;
    cancel_button.y1=cancel_button.y+height;
-   cancel_button.color=RED;
+   cancel_button.color=bk_color;
 	 strcpy(cancel_button.str,"cancel");
 	 draw_button(cancel_button);
 	
@@ -904,15 +910,15 @@ void add_alarm_clock_gui(void){
 	     int beginx=10,beginy=10,height=100,width=100,betweeny=10;	   
 	    LCD_Clear(bk_color);
 	   
-	    POINT_COLOR=LIGHTGREEN;
+	    POINT_COLOR=BLUE;
       RTC_GetTime(RTC_Format_BIN,&RTC_TimeStruct);
 	    hour=RTC_TimeStruct.RTC_Hours;
 	    minute=RTC_TimeStruct.RTC_Minutes;
 			week=0;
 	    add_alarm_clock_buttons();
 			LCD_ShowString(beginx+width+10,beginy+height/2,100,24,24,"week:");
-	    LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2,week,4,24,24);		
-			
+	    LCD_ShowString(beginx+width+10+12*5,beginy+height/2,60,24,24,(u8*)week_name(week));
+
 	    LCD_ShowString(beginx+width+10,beginy+height/2+(height+betweeny)*2,100,24,24,"hour:");
 		  LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2+(height+betweeny)*2,hour,4,24,24);		
 			
@@ -922,13 +928,13 @@ void add_alarm_clock_gui(void){
 	    while(now==ADDALARMCLOCK){	
 			add_alarm_clock_click();
 				switch(add){
-	        case 1:week++;if(week<0)week=7;if(week>7)week=0;  LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2,week,4,24,24);break;				
+	        case 1:week++;if(week<0)week=7;if(week>7)week=0;  LCD_ShowString(beginx+width+10+12*5,beginy+height/2,60,24,24,(u8*)week_name(week));break;
 				  case 2:hour++; if(hour<0)hour=23;if(hour>23)hour=0; LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2+(height+betweeny)*2,hour,4,24,24);break;	
 				  case 3:minute++;if(minute<0)minute=59;if(minute>59)minute=0; LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*4,minute,4,24,24);break;
 				}
 				add=0;
 				switch(sub){
-	        case 1:week--;if(week<0)week=7;if(week>7)week=0;  LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2,week,4,24,24);break;				
+	        case 1:week--;if(week<0)week=7;if(week>7)week=0;  LCD_ShowString(beginx+width+10+12*5,beginy+height/2,60,24,24,(u8*)week_name(week));break;
 				  case 2:hour--; if(hour<0)hour=23;if(hour>23)hour=0; LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2+(height+betweeny)*2,hour,4,24,24);break;	
 				  case 3:minute--;if(minute<0)minute=59;if(minute>59)minute=0; LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*4,minute,4,24,24);break;
 				}
@@ -956,9 +962,9 @@ void drop_alarm_clock_buttons(void){
 	   alarm_clock_list[i].y=beginy+between*i;
      alarm_clock_list[i].x1=beginx+width;
 	   alarm_clock_list[i].y1=alarm_clock_list[i].y+height;
-	   sprintf((char*)buf,"week:%02d %02d:%02d",my_alarm_clock.clock[i].week,my_alarm_clock.clock[i].hour,my_alarm_clock.clock[i].minute); 
+	   sprintf((char*)buf,"week:%s %02d:%02d",week_name(my_alarm_clock.clock[i].week),my_alarm_clock.clock[i].hour,my_alarm_clock.clock[i].minute);
 			 strcpy( alarm_clock_list[i].str,(char*)buf);
-			 alarm_clock_list[i].color=RED;
+			 alarm_clock_list[i].color=bk_color;
 		 draw_button( alarm_clock_list[i]);
 		 
 		 }
@@ -976,7 +982,7 @@ void drop_alarm_clock_buttons(void){
    cancel_button.y= beginy+between*a;
    cancel_button.x1=cancel_button.x+width;
    cancel_button.y1=cancel_button.y+height;
-   cancel_button.color=RED;
+   cancel_button.color=bk_color;
 	 strcpy(cancel_button.str,"cancel");
 	 draw_button(cancel_button);
 }
@@ -994,7 +1000,7 @@ if(tp_dev.x[0]>alarm_clock_list[i].x&&tp_dev.x[0]<alarm_clock_list[i].x1&&tp_dev
 {
 	last_dropi=dropi;
   dropi=i;
-	alarm_clock_list[last_dropi].color=RED;
+	alarm_clock_list[last_dropi].color=bk_color;
 	draw_button(alarm_clock_list[last_dropi]);
 	alarm_clock_list[dropi].color= GRAY;
 	draw_button( alarm_clock_list[dropi]);
@@ -1029,7 +1035,7 @@ void set_time_buttons(void){
 	 set_time_port_button.y=beginy;
    set_time_port_button.x1=beginx+width;
    set_time_port_button.y1=beginy+height;
-   set_time_port_button.color=RED;
+   set_time_port_button.color=bk_color;
 	 strcpy(set_time_port_button.str,"port");
 	 draw_button(set_time_port_button);
 	
@@ -1037,7 +1043,7 @@ void set_time_buttons(void){
 	 set_time_click_button.y=beginy+height*2;
    set_time_click_button.x1=set_time_click_button.x+width;
    set_time_click_button.y1=set_time_click_button.y+height;
-   set_time_click_button.color=RED;
+   set_time_click_button.color=bk_color;
 	 strcpy(set_time_click_button.str,"click");
 	 draw_button(set_time_click_button);
 	
@@ -1045,7 +1051,7 @@ void set_time_buttons(void){
    cancel_button.y= beginy+height*4;
    cancel_button.x1=cancel_button.x+width;
    cancel_button.y1=cancel_button.y+height;
-   cancel_button.color=RED;
+   cancel_button.color=bk_color;
 	 strcpy(cancel_button.str,"cancel");
 	 draw_button(cancel_button);
 }
@@ -1105,7 +1111,7 @@ void count_buttons(void){
    continue_button.y=beginy+between*9;
    continue_button.x1= continue_button.x+width;
    continue_button.y1=continue_button.y+height;
-   continue_button.color=RED;
+   continue_button.color=bk_color;
 	 strcpy(continue_button.str,"continue");
 	 draw_button( continue_button);
 	
@@ -1113,7 +1119,7 @@ void count_buttons(void){
    stop_button.y=continue_button.y;
    stop_button.x1=stop_button.x+width;
    stop_button.y1=stop_button.y+height;
-   stop_button.color=RED;
+   stop_button.color=bk_color;
 	 strcpy(stop_button.str,"stop");
 	 draw_button(stop_button);
 	 
@@ -1121,7 +1127,7 @@ void count_buttons(void){
    restart_button.y=continue_button.y+between*2;
    restart_button.x1=restart_button.x+width;
    restart_button.y1=restart_button.y+height;
-   restart_button.color=RED;
+   restart_button.color=bk_color;
 	 strcpy(restart_button.str,"restart");
 	 draw_button(restart_button);
 	 
@@ -1129,7 +1135,7 @@ void count_buttons(void){
    confirm_button.y=continue_button.y+between*2;
    confirm_button.x1=confirm_button.x+width;
    confirm_button.y1=confirm_button.y+height;
-   confirm_button.color=RED;
+   confirm_button.color=bk_color;
 	 strcpy( confirm_button.str,"exit");
 	 draw_button(confirm_button);
 }
@@ -1204,7 +1210,7 @@ void count_down_buttons(void){
    continue_button.y=beginy+between*9;
    continue_button.x1= continue_button.x+width;
    continue_button.y1=continue_button.y+height;
-   continue_button.color=RED;
+   continue_button.color=bk_color;
 	 strcpy(continue_button.str,"continue");
 	 draw_button( continue_button);
 	
@@ -1212,7 +1218,7 @@ void count_down_buttons(void){
    stop_button.y=continue_button.y+between;
    stop_button.x1=stop_button.x+width;
    stop_button.y1=stop_button.y+height;
-   stop_button.color=RED;
+   stop_button.color=bk_color;
 	 strcpy(stop_button.str,"stop");
 	 draw_button(stop_button);
 	 
@@ -1220,7 +1226,7 @@ void count_down_buttons(void){
    confirm_button.y=stop_button.y+between;
    confirm_button.x1=confirm_button.x+width;
    confirm_button.y1=confirm_button.y+height;
-   confirm_button.color=RED;
+   confirm_button.color=bk_color;
 	 strcpy( confirm_button.str,"exit");
 	 draw_button(confirm_button);
 }
@@ -1310,7 +1316,7 @@ void set_count_down_buttons(void){
    add_button1.y=beginy;
    add_button1.x1=beginx+width;
    add_button1.y1=beginy+height;
-   add_button1.color=RED;
+   add_button1.color=bk_color;
 	 strcpy(add_button1.str,"+");
 	 draw_button(add_button1);
 	
@@ -1318,7 +1324,7 @@ void set_count_down_buttons(void){
    sub_button1.y= add_button1.y;
    sub_button1.x1=sub_button1.x+width;
    sub_button1.y1=sub_button1.y+height;
-   sub_button1.color=RED;
+   sub_button1.color=bk_color;
 	 strcpy(sub_button1.str,"-");
 	 draw_button(sub_button1);
 	
@@ -1330,7 +1336,7 @@ void set_count_down_buttons(void){
    add_button2.y=add_button1.y1+betweeny;
    add_button2.x1=add_button2.x+width;
    add_button2.y1=add_button2.y+height;
-   add_button2.color=RED;
+   add_button2.color=bk_color;
 	 strcpy(add_button2.str,"+");
 	 draw_button(add_button2);
 	 
@@ -1338,7 +1344,7 @@ void set_count_down_buttons(void){
    sub_button2.y= add_button2.y;
    sub_button2.x1=sub_button2.x+width;
    sub_button2.y1=sub_button2.y+height;
-   sub_button2.color=RED;
+   sub_button2.color=bk_color;
 	 strcpy(sub_button2.str,"-");
 	 draw_button(sub_button2);
 	 
@@ -1348,7 +1354,7 @@ void set_count_down_buttons(void){
    add_button3.y=add_button2.y1+betweeny;
    add_button3.x1=add_button3.x+width;
    add_button3.y1=add_button3.y+height;
-   add_button3.color=RED;
+   add_button3.color=bk_color;
 	 strcpy(add_button3.str,"+");
 	 draw_button(add_button3);
 	 
@@ -1356,7 +1362,7 @@ void set_count_down_buttons(void){
    sub_button3.y= add_button3.y;
    sub_button3.x1=sub_button3.x+width;
    sub_button3.y1=sub_button3.y+height;
-   sub_button3.color=RED;
+   sub_button3.color=bk_color;
 	 strcpy(sub_button3.str,"-");
 	 draw_button(sub_button3);
 	 
@@ -1367,7 +1373,7 @@ void set_count_down_buttons(void){
    confirm_button.y=beginy+betweeny*6;
    confirm_button.x1=confirm_button.x+width;
    confirm_button.y1=confirm_button.y+height;
-   confirm_button.color=RED;
+   confirm_button.color=bk_color;
 	 strcpy(confirm_button.str,"confirm");
 	 draw_button(confirm_button);
 	
@@ -1375,7 +1381,7 @@ void set_count_down_buttons(void){
    cancel_button.y= confirm_button.y;
    cancel_button.x1=cancel_button.x+width;
    cancel_button.y1=cancel_button.y+height;
-   cancel_button.color=RED;
+   cancel_button.color=bk_color;
 	 strcpy(cancel_button.str,"cancel");
 	 draw_button(cancel_button);
 }

@@ -91,7 +91,7 @@ u8 My_RTC_Init(void)
     RTC_InitStructure.RTC_HourFormat   = RTC_HourFormat_24;//RTC����Ϊ,24Сʱ��ʽ
     RTC_Init(&RTC_InitStructure);
  
-		RTC_Set_Time(12,0,0,0,RTC_H12_AM);	//����ʱ��
+		RTC_Set_Time(12,0,0,RTC_H12_AM);	//����ʱ��
 		RTC_Set_Date(26,7,1,1);		//��������
 	 
 		RTC_WriteBackupRegister(RTC_BKP_DR0,0x5050);	//����Ѿ���ʼ������
