@@ -22,11 +22,6 @@
 ////////////////////////////////////////////////////////////////////////////////// 
 extern int alarm_allow;
 extern int alarm_clock_working;
-extern void show_date(void);
-extern void show_time(void);
-extern void draw_time(void);
-extern void show_temprature(void);
-extern int now;
 NVIC_InitTypeDef   NVIC_InitStructure;
 
 //RTCʱ������
@@ -189,32 +184,35 @@ void RTC_Set_WakeUp(u32 wksel,u16 cnt)
 }
 
 //RTC�����жϷ�����
+//�жϱ��岻������ʱ/�ٻ�LCD,ֻ���Ǳ�־λ,��������ʱ��alarm_service()ȥ��������BEEP/LED
+static int alarm_length=0;
 void RTC_Alarm_IRQHandler(void)
-{ int length;
+{
 	if(RTC_GetFlagStatus(RTC_FLAG_ALRAF)==SET)//ALARM A�ж�?
 	{
-		alarm_clock_working=1;
-		length=50;
 		RTC_ClearFlag(RTC_FLAG_ALRAF);//����жϱ�־
+		alarm_clock_working=1;
+		alarm_length=50;
 		alarm_allow=1;
 		BEEP=1;
-		while(alarm_allow&&length--){
-			if(now==CLOCK){
-			show_date();
-			show_time();
-			draw_time();
-			show_temprature();
-			}
-			BEEP=!BEEP;
-			LED1=!LED1;
-			delay_ms(100);
-		}
+	}
+	EXTI_ClearITPendingBit(EXTI_Line17);	//����ж���17���жϱ�־
+}
+
+//�����ⲿ100ms��ѯѭ������,�ϳ��ж����еı�������ʱ״̬��
+void alarm_service(void)
+{
+	if(alarm_clock_working==0)
+		return;
+	if(alarm_allow&&alarm_length--){
+		BEEP=!BEEP;
+		LED1=!LED1;
+	}else{
 		BEEP=0;
 		LED1=1;
 		alarm_clock_working=0;
 		set_alarm_clock(get_next_alarm_clock());
-	}   
-	EXTI_ClearITPendingBit(EXTI_Line17);	//����ж���17���жϱ�־ 											 
+	}
 }
 
 //RTC WAKE UP�жϷ�����

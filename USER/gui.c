@@ -69,21 +69,21 @@ void draw_bline(u16 x1, u16 y1, u16 x2, u16 y2,u8 size,u16 color){
 	int incx,incy,uRow,uCol; 
 	if(x1<size|| x2<size||y1<size|| y2<size)return;
 	if(size==0){draw_point(x1,y1,color);return;} 
-	delta_x=x2-x1; //¼ÆËã×ø±êÔöÁ¿ 
+	delta_x=x2-x1; //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	delta_y=y2-y1; 
 	uRow=x1; 
 	uCol=y1; 
-	if(delta_x>0)incx=1; //ÉèÖÃµ¥²½·½Ïò 
-	else if(delta_x==0)incx=0;//´¹Ö±Ïß 
+	if(delta_x>0)incx=1; //ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
+	else if(delta_x==0)incx=0;//ï¿½ï¿½Ö±ï¿½ï¿½ 
 	else {incx=-1;delta_x=-delta_x;} 
 	if(delta_y>0)incy=1; 
-	else if(delta_y==0)incy=0;//Ë®Æ½Ïß 
+	else if(delta_y==0)incy=0;//Ë®Æ½ï¿½ï¿½ 
 	else{incy=-1;delta_y=-delta_y;} 
-	if( delta_x>delta_y)distance=delta_x; //Ñ¡È¡»ù±¾ÔöÁ¿×ø±êÖá 
+	if( delta_x>delta_y)distance=delta_x; //Ñ¡È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	else distance=delta_y; 
-	for(t=0;t<=distance+1;t++ )//»­ÏßÊä³ö 
+	for(t=0;t<=distance+1;t++ )//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	{  
-		fill_circle(uRow,uCol,size,color);//»­µã 
+		fill_circle(uRow,uCol,size,color);//ï¿½ï¿½ï¿½ï¿½ 
 		xerr+=delta_x ; 
 		yerr+=delta_y ; 
 		if(xerr>distance){xerr-=distance;uRow+=incx;}  
@@ -212,19 +212,19 @@ void clear_time_area(void){
 }
 void show_temprature(void){	 
    	int begin=140;
-    int temp=Get_Temprate();	//µÃµ½ÎÂ¶ÈÖµ
+    int temp=Get_Temprate();	//ï¿½Ãµï¿½ï¿½Â¶ï¿½Öµ
 	  //160,580,210,24,24,tbuf
-  	LCD_ShowString(begin,620,230,24,24,"Temprature: 00.00C");//ÏÈÔÚ¹Ì¶¨Î»ÖÃÏÔÊ¾Ð¡Êýµã	 
+  	LCD_ShowString(begin,620,230,24,24,"Temprature: 00.00C");//ï¿½ï¿½ï¿½Ú¹Ì¶ï¿½Î»ï¿½ï¿½ï¿½ï¿½Ê¾Ð¡ï¿½ï¿½ï¿½ï¿½	 
 
 		if(temp<0)
 		{
 			temp=-temp;
-			LCD_ShowString(begin+11*12,620,16,16,16,"-");	    //ÏÔÊ¾¸ººÅ
-		}else LCD_ShowString(begin+11*12,620,16,16,16," ");	//ÎÞ·ûºÅ
+			LCD_ShowString(begin+11*12,620,16,16,16,"-");	    //ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
+		}else LCD_ShowString(begin+11*12,620,16,16,16," ");	//ï¿½Þ·ï¿½ï¿½ï¿½
 		//LCD_ShowNum(u16 x,u16 y,u32 num,u8 len,u8 size)
 		//	LCD_ShowNum(x1,y1,show,show/10+1,16);
-		LCD_ShowxNum(begin+12*12,620,temp/100,2,24,24);		//ÏÔÊ¾ÕûÊý²¿·Ö
-		LCD_ShowxNum(begin+15*12,620,temp%100,2,24,24);		//ÏÔÊ¾Ð¡Êý²¿·Ö 
+		LCD_ShowxNum(begin+12*12,620,temp/100,2,24,24);		//ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+		LCD_ShowxNum(begin+15*12,620,temp%100,2,24,24);		//ï¿½ï¿½Ê¾Ð¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 }
 void set_time_click_buttons(void){
    int beginx=10,beginy=10,height=100,width=100,between=200,betweeny=10;
@@ -517,14 +517,15 @@ void set_time_click(void){
 				}
 				add=0;
 				switch(sub){
-					case 1:year--;if(year<0)year=0;LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2,year,4,24,24);
-					case 2:month--;if(month<1)month=12;if(month>12)month=1;LCD_ShowxNum(beginx+width+10+12*6,beginy+height/2+(height+betweeny),month,4,24,24);
+					case 1:year--;if(year<0)year=0;LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2,year,4,24,24);break;
+					case 2:month--;if(month<1)month=12;if(month>12)month=1;LCD_ShowxNum(beginx+width+10+12*6,beginy+height/2+(height+betweeny),month,4,24,24);break;
 					case 3:date--;if(date<1)date=get_max_day(year,month);if(date>get_max_day(year,month))date=1;LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2+(height+betweeny)*2,date,4,24,24);break;
 				  case 4:hour--; if(hour<0)hour=23;if(hour>23)hour=0;LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2+(height+betweeny)*3,hour,2,24,24);break;	
 				  case 5:minute--;if(minute<0)minute=59;if(minute>59)minute=0;LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*4,minute,2,24,24);break;
 				}
 				sub=0;
 
+				alarm_service();
 				delay_ms(100);
 			}
 			if(confirm==1){
@@ -612,6 +613,7 @@ void set_time_usart(void){
 			 input=0;
 			 }
 			 set_time_usart_click();
+			 alarm_service();
 			 delay_ms(100);
 			 }
 			if(confirm==1){
@@ -699,7 +701,7 @@ void show_clock(void){
 //	clock_buttons();
 	while(now==CLOCK) 
 	{		
-			//Ã¿100ms¸üÐÂÒ»´ÎÏÔÊ¾Êý¾Ý
+			//Ã¿100msï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
 			show_date();
 			show_time();
 			draw_time();
@@ -707,6 +709,7 @@ void show_clock(void){
 	 // BEEP=!BEEP;
 		  
 		 // clock_buttons_click();
+		  alarm_service();
 		  delay_ms(100);/**/
 	}	
 }
@@ -760,6 +763,7 @@ void set_alarm_clock_menu(void){
 	  set_alarm_clock_menu_buttons();
 	  while(now==ALARMCLOCK){
 		set_alarm_clock_menu_click();
+		alarm_service();
 		delay_ms(100);
 		};
 }
@@ -872,45 +876,19 @@ else if(tp_dev.x[0]>confirm_button.x&&tp_dev.x[0]<confirm_button.x1&&tp_dev.y[0]
 	confirm=1;
 	if(delet!=100)
 	{
-		//strcpy( alarm_clock_list[delet].str,alarm_clock_list[my_alarm_clock.point].str);
-		//my_alarm_clock.clock[delet]=my_alarm_clock.clock[my_alarm_clock.point-1];
-		//my_alarm_clock.point--;
-		for(delet;delet<=my_alarm_clock.point;delet++)
-	{
-		if(delet==my_alarm_clock.point)
-	{
-		my_alarm_clock.point--;
-	}else{
-		my_alarm_clock.clock[delet]=my_alarm_clock.clock[delet+1];
-		
-	}
-	}
-	
+		drop_alarm_clock(delet);
 		delet=100;
 	}
   now=CLOCK;
 }
 else if(tp_dev.x[0]>sub_button4.x&&tp_dev.x[0]<sub_button4.x1&&tp_dev.y[0]>sub_button4.y&&tp_dev.y[0]<sub_button4.y1)
 {
-	
-  for(delet;delet<=my_alarm_clock.point;delet++)
+	confirm=0;
+	if(delet!=100)
 	{
-		if(delet==my_alarm_clock.point)
-	{
-		my_alarm_clock.point--;
-	}else{
-		my_alarm_clock.clock[delet]=my_alarm_clock.clock[delet+1];
-		
+		drop_alarm_clock(delet);
+		delet=100;
 	}
-	}
-	my_alarm_clock.point--;
-	if(delet==0&&my_alarm_clock.point==1)
-	{
-		my_alarm_clock.clock[delet].week=0;
-		my_alarm_clock.clock[delet].hour=0;
-		my_alarm_clock.clock[delet].minute=0;
-	}
-	delet=100;
 	now=CLOCK;
 }
 else if(tp_dev.x[0]>cancel_button.x&&tp_dev.x[0]<cancel_button.x1&&tp_dev.y[0]>cancel_button.y&&tp_dev.y[0]<cancel_button.y1)
@@ -955,6 +933,7 @@ void add_alarm_clock_gui(void){
 				  case 3:minute--;if(minute<0)minute=59;if(minute>59)minute=0; LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*4,minute,4,24,24);break;
 				}
 				sub=0;
+				alarm_service();
 				delay_ms(100);
 	    }
 			if(confirm==1){
@@ -1037,6 +1016,7 @@ void drop_alarm_clock_gui(void){
 	    draw_button( alarm_clock_list[dropi]);
 	    while(now==DROPALARMCLOCK){	
       drop_alarm_clock_click();
+			alarm_service();
 			delay_ms(100);				
 	    }
 			
@@ -1090,6 +1070,7 @@ void set_time_menu(void){
 	   set_time_buttons();
 	   while(now==SETTIME){
 		 set_time_buttons_click();
+		 alarm_service();
 		 }
 }
 void count_click(void){
@@ -1212,6 +1193,7 @@ void count_menu(void){
 		 LCD_DrawLine(x,y,x1,y1);
 		 }
 		 
+		 alarm_service();
 		 delay_ms(100);
 		 }
 }
@@ -1318,6 +1300,7 @@ void count_down(void){
 	   POINT_COLOR=lineColor;
 		 LCD_DrawLine(x,y,x1,y1);
 		 }
+		 alarm_service();
 		 delay_ms(100);
 		 }
 }
@@ -1457,15 +1440,16 @@ void set_count_down_menu(void){
 				switch(add){
 	        case 1:hour++; if(hour<0)hour=23;if(hour>23)hour=0;LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2,hour,4,24,24);	break;				
 				  case 2:minute++;if(minute<0)minute=59;if(minute>59)minute=0;LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny),minute,4,24,24);	break;
-				  case 3:second++;if(second<0)minute=59;if(second>59)second=0; LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*2,second,4,24,24);	break;
+				  case 3:second++;if(second<0)second=59;if(second>59)second=0; LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*2,second,4,24,24);	break;
 				}
 				add=0;
 				switch(sub){
 				  case 1:hour--; if(hour<0)hour=23;if(hour>23)hour=0;LCD_ShowxNum(beginx+width+10+12*5,beginy+height/2,hour,4,24,24);	break;				
 				  case 2:minute--;if(minute<0)minute=59;if(minute>59)minute=0;LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny),minute,4,24,24);	break;
-				  case 3:second--;if(second<0)minute=59;if(second>59)second=0; LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*2,second,4,24,24);	break;
+				  case 3:second--;if(second<0)second=59;if(second>59)second=0; LCD_ShowxNum(beginx+width+10+12*7,beginy+height/2+(height+betweeny)*2,second,4,24,24);	break;
 				}
 				sub=0;
+				alarm_service();
 				delay_ms(100);
 	    }
 			if(confirm==1){
@@ -1480,7 +1464,7 @@ void clock_with_buttons(void){
 	clock_buttons();
 	while(now==CLOCKBUTTONS) 
 	{		
-			//Ã¿100ms¸üÐÂÒ»´ÎÏÔÊ¾Êý¾Ý
+			//Ã¿100msï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
 			show_date();
 			show_time();
 			draw_time();
@@ -1488,6 +1472,7 @@ void clock_with_buttons(void){
 	 // BEEP=!BEEP;
 		  
 		  clock_buttons_click();
+		  alarm_service();
 		  delay_ms(100);/**/
 	}	
 }
@@ -1505,6 +1490,7 @@ void run_menu(void){
 			 case COUNT:count_menu();break;
 			 case CLOCKBUTTONS:clock_with_buttons();break;
 		 }
+		 alarm_service();
 		 delay_ms(100);
 		 } /* */
 }
