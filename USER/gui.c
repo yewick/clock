@@ -125,9 +125,9 @@ void clock(void){
 		}
 }
 void show_date(void){
-	  
 	  u8 tbuf[50];
-		RTC_DateTypeDef RTC_DateStruct;	
+		RTC_DateTypeDef RTC_DateStruct;
+	  POINT_COLOR=BLACK;
 	  RTC_GetDate(RTC_Format_BIN, &RTC_DateStruct);
 	  sprintf((char*)tbuf,"Date:20%02d-%02d-%02d",RTC_DateStruct.RTC_Year,RTC_DateStruct.RTC_Month,RTC_DateStruct.RTC_Date); 
 		LCD_ShowString(160,500,210,24,24,tbuf);
@@ -138,6 +138,7 @@ void show_date(void){
 void show_time(void){
 	    RTC_TimeTypeDef RTC_TimeStruct;
 	    u8 tbuf[40];
+	    POINT_COLOR=BLACK;
       RTC_GetTime(RTC_Format_BIN,&RTC_TimeStruct);
 			sprintf((char*)tbuf,"Time:%02d:%02d:%02d",RTC_TimeStruct.RTC_Hours,RTC_TimeStruct.RTC_Minutes,RTC_TimeStruct.RTC_Seconds); 
 			LCD_ShowString(160,580,210,24,24,tbuf);	
@@ -216,9 +217,10 @@ void clear_time_area(void){
 	  LCD_Fill(midx-length,midy-length,midx+length,midy+length,bk_color);
 	  //fill_circle(midx,midy,length,bk_color);
 }
-void show_temprature(void){	 
+void show_temprature(void){
    	int begin=140;
     int temp=Get_Temprate();	//�õ��¶�ֵ
+    POINT_COLOR=BLACK;
 	  //160,580,210,24,24,tbuf
   	LCD_ShowString(begin,620,230,24,24,"Temprature: 00.00C");//���ڹ̶�λ����ʾС����	 
 
