@@ -133,10 +133,13 @@ void USART1_IRQHandler(void)                	//串口1中断服务程序
 		Res =USART_ReceiveData(USART1);//(USART1->DR);	//读取接收到的数据
 		USART_SendData(USART1,Res);
 		if(now==SETTIMEUSART)
-		{pos%=5;
-		usart_data[pos++]=Res;
-		usart_data[pos]='\0';
-		input=1;
+		{
+			if(Res!='\r'&&Res!='\n'&&pos<19)
+			{
+				usart_data[pos++]=Res;
+				usart_data[pos]='\0';
+				input=1;
+			}
 		}
   } 
 #if SYSTEM_SUPPORT_OS 	//如果SYSTEM_SUPPORT_OS为真，则需要支持OS.

@@ -611,6 +611,7 @@ void set_time_usart(void){
 	 
 	     confirm=1;
 	     usart_data[0]='\0';
+	     pos=0;
 	     POINT_COLOR=BLACK;
 	     LCD_ShowString(40,300,210,24,24,(u8*)"input:");
 	     set_time_usart_buttons();
