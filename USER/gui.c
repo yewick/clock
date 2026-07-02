@@ -104,14 +104,15 @@ void back(void){
 }
 void clock(void){
 	 
-	  int width=4,i,midx=250,midy=250,r=200,show;
+	  int width=4,i,midx=250,midy=250,r=200;
 	  int size=2,length=size*10,x,y,x1,y1;
-	  u16 lineColor=RED;
+	  static const char* roman[12]={"I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"};
+	  u16 lineColor=BLACK;
   	back();
-    POINT_COLOR=BRRED;
+    POINT_COLOR=BLACK;
 	  for(i=0;i<width;i++)
 	  LCD_Draw_Circle(midx,midy,r+i);
-    fill_circle(midx,midy,width,BRRED);
+    fill_circle(midx,midy,width,BLACK);
 	  for(i=0;i<12;i++){
 			x=midx+r*(cos(PI*2*i/12));
 			y=midy+r*(sin(PI*2*i/12));
@@ -120,8 +121,7 @@ void clock(void){
 		  draw_bline(x,y,x1,y1,size,lineColor);
 			x1=midx+(r-length*2)*(cos(PI*2*i/12-PI/3));
 			y1=midy+(r-length*2)*(sin(PI*2*i/12-PI/3));
-			show=i+1;
-			LCD_ShowNum(x1,y1,show,show/10+1,16);
+			LCD_ShowString(x1-8,y1-8,40,16,16,(u8*)roman[i]);
 		}
 }
 void show_date(void){
@@ -691,7 +691,7 @@ void clock_buttons(void){
    set_clock_button.x1=set_clock_button.x+width;
    set_clock_button.y1=set_clock_button.y+height;
    set_clock_button.color=bk_color;
-	 strcpy(set_clock_button.str,"alarm");
+	 strcpy(set_clock_button.str,"set-alarm");
 	 draw_button(set_clock_button);
 	
 	
@@ -700,7 +700,7 @@ void clock_buttons(void){
    count_button.x1= count_button.x+width;
    count_button.y1= count_button.y+height;
    count_button.color=bk_color;
-	 strcpy(count_button.str,"count");
+	 strcpy(count_button.str,"start-count");
 	 draw_button(count_button);
 }
 void show_clock(void){
